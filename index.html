@@ -2,153 +2,288 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Link do APK — Central de Downloads</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #10121b;
-      color: white;
-      min-height: 100vh;
-    }
-
-    header {
-      padding: 24px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #292d3c;
-    }
-
-    .logo {
-      font-size: 25px;
-      font-weight: 900;
-      color: #ffe500;
-    }
-
-    .logo span { color: #087bff; }
-
-    .tag {
-      color: #aab2c5;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
-
-    main {
-      max-width: 900px;
-      margin: 75px auto;
-      padding: 0 22px;
-      text-align: center;
-    }
-
-    .label {
-      display: inline-block;
-      color: #ffe500;
-      border: 1px solid #655d16;
-      background: #29260d;
-      border-radius: 30px;
-      padding: 9px 16px;
-      font-size: 12px;
-      letter-spacing: 2px;
-      margin-bottom: 25px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 8vw, 68px);
-      line-height: 1.05;
-      font-weight: 900;
-    }
-
-    h1 span { color: #ffe500; }
-
-    .description {
-      color: #aab2c5;
-      font-size: 17px;
-      line-height: 1.7;
-      max-width: 580px;
-      margin: 22px auto 30px;
-    }
-
-    .subscribe {
-      display: inline-block;
-      background: #087bff;
-      color: white;
-      text-decoration: none;
-      padding: 15px 24px;
-      border-radius: 10px;
-      font-weight: bold;
-      transition: .2s;
-    }
-
-    .subscribe:hover {
-      background: #0063d6;
-      transform: translateY(-2px);
-    }
-
-    .downloads {
-      margin-top: 75px;
-      text-align: left;
-      background: #191d2a;
-      border: 1px solid #303649;
-      border-radius: 18px;
-      padding: 28px;
-    }
-
-    .downloads h2 {
-      color: #ffe500;
-      margin-bottom: 12px;
-    }
-
-    .downloads p {
-      color: #aab2c5;
-      line-height: 1.6;
-    }
-
-    footer {
-      text-align: center;
-      color: #777f94;
-      padding: 35px 15px;
-      font-size: 13px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Link do APK</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#10121b;color:white;min-height:100vh}
+header{padding:22px 7%;border-bottom:1px solid #292d3c;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;color:#ffe500}
+.logo span{color:#087bff}
+main{max-width:900px;margin:65px auto;padding:0 20px}
+.hero{text-align:center}
+.tag{color:#ffe500;background:#29260d;border:1px solid #655d16;padding:9px 15px;border-radius:30px;font-size:12px;display:inline-block;margin-bottom:24px}
+h1{font-size:clamp(38px,8vw,65px);font-weight:900}
+h1 span{color:#ffe500}
+.description{color:#aab2c5;line-height:1.7;margin:20px auto 30px;max-width:570px}
+.button{display:inline-block;border:0;background:#087bff;color:white;padding:13px 20px;border-radius:9px;font-weight:bold;cursor:pointer;text-decoration:none}
+.button:hover{background:#0063d6}
+.panel,.downloads{background:#191d2a;border:1px solid #303649;border-radius:16px;padding:25px;margin-top:45px}
+h2{color:#ffe500;margin-bottom:18px}
+input,textarea{width:100%;padding:13px;margin:7px 0 14px;border:1px solid #394158;border-radius:8px;background:#10121b;color:white;font-size:15px}
+textarea{min-height:80px;resize:vertical}
+label{color:#bfc6d6;font-size:13px}
+.item{padding:17px 0;border-bottom:1px solid #303649}
+.item:last-child{border:0}
+.item h3{margin-bottom:8px}
+.item p{color:#aab2c5;line-height:1.5;margin-bottom:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.secondary{background:#343b50}
+.danger{background:#bd3545}
+.hidden{display:none!important}
+.status{color:#aab2c5;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#777f94;padding:35px 15px;font-size:13px}
+</style>
 </head>
 <body>
-  <header>
-    <div class="logo">LINK <span>DO APK</span></div>
-    <div class="tag">DOWNLOAD CENTER</div>
-  </header>
+<header>
+  <div class="logo">LINK <span>DO APK</span></div>
+  <div style="color:#aab2c5;font-size:12px">DOWNLOAD CENTER</div>
+</header>
 
-  <main>
-    <div class="label">✦ CENTRAL DE DOWNLOADS</div>
+<main>
+<section class="hero">
+  <div class="tag">✦ CENTRAL DE DOWNLOADS</div>
+  <h1>SEU PRÓXIMO<br><span>DOWNLOAD</span></h1>
+  <p class="description">Bem-vindo ao Link do APK! Encontre aqui os links e arquivos disponibilizados pelo nosso canal.</p>
+  <a class="button" href="https://www.youtube.com/channel/UC3lznfi01cWY4j7erGq6Q3Q" target="_blank" rel="noopener">▶ CONHECER MEU CANAL</a>
+</section>
 
-    <h1>SEU PRÓXIMO<br><span>DOWNLOAD</span></h1>
+<section class="downloads">
+  <h2>🎮 Downloads disponíveis</h2>
+  <div id="lista">Carregando downloads...</div>
+</section>
 
-    <p class="description">
-      Bem-vindo ao Link do APK! Aqui você encontrará os links
-      e arquivos disponibilizados pelo nosso canal.
-      Simples, rápido e fácil de acessar.
-    </p>
+<section class="panel">
+  <h2>🔐 Área administrativa</h2>
+  <div id="login">
+    <p style="color:#aab2c5;margin-bottom:15px">Entre com seu e-mail e senha de administrador.</p>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" placeholder="Seu e-mail">
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" placeholder="Sua senha">
+    <button class="button" id="entrar">Entrar no painel</button>
+    <p class="status" id="loginStatus"></p>
+  </div>
 
-    <a class="subscribe"
-       href="https://www.youtube.com/channel/UC3lznfi01cWY4j7erGq6Q3Q"
-       target="_blank" rel="noopener">
-      ▶ CONHECER MEU CANAL
-    </a>
+  <div id="admin" class="hidden">
+    <p style="color:#aab2c5;margin-bottom:15px">Você está conectado como administrador.</p>
+    <h2 id="formTitle">Adicionar download</h2>
+    <label for="titulo">Nome do download</label>
+    <input id="titulo" placeholder="Ex.: Meu aplicativo">
+    <label for="descricao">Descrição</label>
+    <textarea id="descricao" placeholder="Informações sobre o arquivo"></textarea>
+    <label for="url">Link do download</label>
+    <input id="url" type="url" placeholder="https://...">
+    <button class="button" id="salvar">Adicionar download</button>
+    <button class="button secondary hidden" id="cancelar">Cancelar edição</button>
+    <p class="status" id="adminStatus"></p>
+    <hr style="border-color:#303649;margin:22px 0">
+    <button class="button danger" id="sair">Sair do painel</button>
+  </div>
+</section>
+</main>
 
-    <section class="downloads">
-      <h2>🎮 Downloads</h2>
-      <p>
-        Em breve, os downloads estarão disponíveis nesta área.
-        Volte para conferir as novidades!
-      </p>
-    </section>
-  </main>
+<footer>© 2026 Link do APK — Todos os direitos reservados.</footer>
 
-  <footer>
-    © 2026 Link do APK — Todos os direitos reservados.
-  </footer>
+<script>
+const SUPABASE_URL = "https://lwgsynmehiyxnujwugci.supabase.co";
+const SUPABASE_KEY = "sb_publishable_98g30Mgd-Vr6Na5QyaiEdg_wYcTokxO";
+const ADMIN_UID = "32800a75-26ed-4d02-b172-50cfd611d3fa";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let editando = null;
+
+const el = id => document.getElementById(id);
+
+async function carregarDownloads(){
+  const lista = el("lista");
+  const {data,error} = await db.from("downloads")
+    .select("*").order("criado_em",{ascending:false});
+
+  if(error){
+    lista.textContent = "Não foi possível carregar os downloads.";
+    return;
+  }
+
+  if(!data.length){
+    lista.textContent = "Ainda não há downloads publicados.";
+    return;
+  }
+
+  lista.innerHTML = "";
+  data.forEach(item=>{
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = item.titulo;
+
+    const descricao = document.createElement("p");
+    descricao.textContent = item.descricao || "";
+
+    const link = document.createElement("a");
+    link.className = "button";
+    link.textContent = "⬇ Baixar agora";
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    div.append(titulo,descricao,link);
+
+    if(editando !== null && window.usuarioAdmin){
+      const acoes = document.createElement("div");
+      acoes.className = "actions";
+      acoes.style.marginTop = "12px";
+
+      const editar = document.createElement("button");
+      editar.className = "button secondary";
+      editar.textContent = "Editar";
+      editar.onclick = ()=>prepararEdicao(item);
+
+      const excluir = document.createElement("button");
+      excluir.className = "button danger";
+      excluir.textContent = "Excluir";
+      excluir.onclick = ()=>excluirDownload(item.id);
+
+      acoes.append(editar,excluir);
+      div.append(acoes);
+    }
+
+    lista.append(div);
+  });
+}
+
+window.usuarioAdmin = false;
+
+async function verificarSessao(){
+  const {data:{session}} = await db.auth.getSession();
+
+  if(session && session.user.id === ADMIN_UID){
+    window.usuarioAdmin = true;
+    el("login").classList.add("hidden");
+    el("admin").classList.remove("hidden");
+  }else{
+    window.usuarioAdmin = false;
+    el("login").classList.remove("hidden");
+    el("admin").classList.add("hidden");
+  }
+  await carregarDownloads();
+}
+
+el("entrar").onclick = async ()=>{
+  const email = el("email").value.trim();
+  const password = el("senha").value;
+  el("loginStatus").textContent = "Verificando acesso...";
+
+  const {data,error} = await db.auth.signInWithPassword({email,password});
+
+  if(error){
+    el("loginStatus").textContent = "Não foi possível entrar. Confira seu e-mail e senha.";
+    return;
+  }
+
+  if(data.user.id !== ADMIN_UID){
+    await db.auth.signOut();
+    el("loginStatus").textContent = "Esta conta não tem permissão de administrador.";
+    return;
+  }
+
+  el("loginStatus").textContent = "";
+  await verificarSessao();
+};
+
+el("salvar").onclick = async ()=>{
+  const titulo = el("titulo").value.trim();
+  const descricao = el("descricao").value.trim();
+  const url = el("url").value.trim();
+
+  if(!titulo || !url){
+    el("adminStatus").textContent = "Preencha o nome e o link.";
+    return;
+  }
+
+  try{
+    const parsed = new URL(url);
+    if(!["http:","https:"].includes(parsed.protocol)) throw new Error();
+  }catch{
+    el("adminStatus").textContent = "Digite um link válido começando com https://";
+    return;
+  }
+
+  let result;
+
+  if(editando){
+    result = await db.from("downloads")
+      .update({titulo,descricao,url}).eq("id",editando);
+  }else{
+    result = await db.from("downloads")
+      .insert({titulo,descricao,url});
+  }
+
+  if(result.error){
+    el("adminStatus").textContent = "Erro ao salvar. Verifique as permissões do banco.";
+    return;
+  }
+
+  limparFormulario();
+  el("adminStatus").textContent = "Download salvo com sucesso!";
+  await carregarDownloads();
+};
+
+function prepararEdicao(item){
+  editando = item.id;
+  el("titulo").value = item.titulo;
+  el("descricao").value = item.descricao || "";
+  el("url").value = item.url;
+  el("formTitle").textContent = "Editar download";
+  el("salvar").textContent = "Salvar alterações";
+  el("cancelar").classList.remove("hidden");
+  window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+
+function limparFormulario(){
+  editando = null;
+  el("titulo").value = "";
+  el("descricao").value = "";
+  el("url").value = "";
+  el("formTitle").textContent = "Adicionar download";
+  el("salvar").textContent = "Adicionar download";
+  el("cancelar").classList.add("hidden");
+}
+
+el("cancelar").onclick = limparFormulario;
+
+async function excluirDownload(id){
+  if(!confirm("Tem certeza que deseja excluir este download?")) return;
+
+  const {error} = await db.from("downloads").delete().eq("id",id);
+  if(error){
+    el("adminStatus").textContent = "Erro ao excluir download.";
+    return;
+  }
+  el("adminStatus").textContent = "Download excluído.";
+  await carregarDownloads();
+}
+
+el("sair").onclick = async ()=>{
+  await db.auth.signOut();
+  limparFormulario();
+  await verificarSessao();
+};
+
+db.auth.onAuthStateChange(()=>{
+  setTimeout(verificarSessao,0);
+});
+
+if(SUPABASE_KEY === "COLE_AQUI_SUA_CHAVE_PUBLICAVEL"){
+  el("lista").textContent = "Configure a chave publicável do Supabase para ativar os downloads.";
+}else{
+  verificarSessao();
+}
+</script>
 </body>
 </html>
